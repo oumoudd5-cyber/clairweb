@@ -75,3 +75,26 @@ button{font:inherit}
 @keyframes browser-float{0%,100%{transform:translateY(0) rotate(1.2deg)}50%{transform:translateY(-8px) rotate(.5deg)}}
 @keyframes note-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Guided intake: useful first step, with honest limits until a backend is connected. */
+.diagnostic{background:#f1f4ed}
+.diagnostic-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:start}
+.diagnostic-intro{position:sticky;top:120px}
+.diagnostic-intro h2{font:800 clamp(36px,4vw,50px)/1.12 Manrope;letter-spacing:-2px;margin:20px 0}
+.diagnostic-intro>p{color:#718078;line-height:1.75;font-size:14px;max-width:390px}
+.diagnostic-promise{display:flex;gap:10px;align-items:center;margin-top:18px;color:#53645a;font-size:12px}
+.diagnostic-promise span{color:#729c3b;font-weight:800}
+.diagnostic-form{background:white;border:1px solid #e2e9df;border-radius:14px;padding:32px;display:grid;gap:18px;box-shadow:0 18px 50px rgba(30,53,44,.06)}
+.diagnostic-form label{display:grid;gap:8px;font-size:12px;font-weight:700;color:#34463c}
+.diagnostic-form input,.diagnostic-form select,.diagnostic-form textarea{width:100%;border:1px solid #dfe6dc;border-radius:7px;padding:13px 14px;background:#fbfcfa;color:#24372e;font:400 13px 'DM Sans',sans-serif;outline:none}
+.diagnostic-form input:focus,.diagnostic-form select:focus,.diagnostic-form textarea:focus{border-color:#89a95d;box-shadow:0 0 0 3px #eaf2df}
+.diagnostic-form textarea{resize:vertical;line-height:1.6}
+.diagnostic-submit{justify-content:space-between;border:0;cursor:pointer;width:fit-content}
+.form-privacy,.result-note{font-size:10px;line-height:1.6;color:#8a968e;margin:0}
+.diagnosis-result{border-top:1px solid #e4eae1;padding-top:22px}
+.diagnosis-result h3{font:700 20px Manrope;margin:12px 0}
+.diagnosis-result>p{font-size:13px;line-height:1.7;color:#637269}
+.diagnosis-result .result-note{font-size:10px;color:#89958d}
+.copy-summary{border:0;background:#edf4e4;color:#31482e;padding:12px 15px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+@media(max-width:800px){.diagnostic-layout{grid-template-columns:1fr;gap:35px}.diagnostic-intro{position:static}.diagnostic-form{padding:22px}}
