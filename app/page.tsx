@@ -4,22 +4,22 @@ import { useState } from "react";
 
 const copy = {
   fr: {
-    nav: ["Comment ça marche", "Ce qui est inclus", "Tarifs"],
+    nav: ["Comment ça marche", "Notre accompagnement", "Tarifs"],
     eyebrow: "POUR LES ENTREPRISES DE SERVICES DU GRAND MONTRÉAL",
-    headline: "Votre savoir-faire mérite un site à sa hauteur.",
-    sub: "Un site web professionnel, clair et bilingue — conçu autour de votre entreprise, sans vous perdre dans la technique.",
-    cta: "Décrire mon entreprise",
-    secondary: "Voir comment ça marche",
-    proof: ["Pensé pour le mobile", "Français et anglais", "Accompagnement humain"],
+    headline: "Le web devrait vous simplifier la vie. Pas vous en donner plus.",
+    sub: "Un site web professionnel et un accompagnement fiable pour votre entreprise. Vous nous expliquez ce qui bloque. On vous aide à trouver la bonne solution.",
+    cta: "Parler de mon projet",
+    secondary: "Découvrir notre approche",
+    proof: ["Un interlocuteur qui vous accompagne", "Des prix expliqués clairement", "Vous gardez le contrôle"],
     sectionLabel: "SIMPLE DU DÉBUT À LA FIN",
-    sectionTitle: "Vous connaissez votre métier. On s’occupe du web.",
+    sectionTitle: "Vous nous expliquez le besoin. On s’occupe du reste.",
     steps: [
-      ["01", "Vous nous expliquez", "Quelques informations sur vos services, votre secteur et ce que vos clients doivent savoir."],
-      ["02", "On prépare votre site", "Une première version adaptée à votre entreprise, que vous pouvez consulter et faire ajuster."],
-      ["03", "Vous approuvez, on accompagne", "Votre site est publié après votre accord. Nous vous aidons à le garder à jour."]
+      ["01", "On commence par vous écouter", "Vous nous expliquez votre activité, votre problème ou ce que vous aimeriez améliorer. Pas besoin de connaître le vocabulaire technique."],
+      ["02", "On vous propose une solution claire", "Vous recevez une proposition adaptée à votre besoin, avec les étapes, le prix et ce qui est inclus."],
+      ["03", "On réalise et on reste à vos côtés", "Vous validez avant publication. Ensuite, vous savez à qui écrire si votre site doit évoluer ou si un problème survient."]
     ],
     includedLabel: "L’ESSENTIEL, BIEN FAIT",
-    includedTitle: "Tout ce qu’il faut pour inspirer confiance en ligne.",
+    includedTitle: "Un site utile aujourd’hui. Un soutien quand vos besoins évoluent.",
     features: [
       ["Un design sur mesure", "Une présentation cohérente avec vos services et votre identité."],
       ["Une expérience mobile", "Un site facile à consulter sur téléphone, tablette et ordinateur."],
@@ -29,39 +29,39 @@ const copy = {
       ["FR / EN", "Une expérience bilingue pour rejoindre davantage de clients du Grand Montréal."]
     ],
     priceLabel: "UNE OFFRE DE DÉPART, SANS SURPRISE",
-    priceTitle: "Un site professionnel. Un service simple.",
+    priceTitle: "Un accompagnement clair, sans mauvaises surprises.",
     price: "À partir de 99 $",
     priceUnit: "/ mois",
-    priceNote: "Le prix final dépend des pages et fonctionnalités nécessaires. Aucun engagement technique avant d’avoir validé ensemble le périmètre.",
+    priceNote: "On clarifie votre besoin avant de vous proposer un prix. Vous savez ce qui est compris, ce qui ne l’est pas et ce qui pourrait coûter plus.",
     priceCta: "Parler de mon projet",
-    faqTitle: "Des questions ?",
+    faqTitle: "Vous gardez le contrôle.",
     faq: [
       ["Est-ce que le site sera vraiment adapté à mon entreprise ?", "Oui. Le contenu et la structure sont préparés à partir des informations que vous fournissez. Vous validez la version avant sa publication."],
       ["Est-ce que vous garantissez une première position sur Google ?", "Non. Personne ne peut garantir un classement. Nous mettons en place des fondations techniques et éditoriales propres, puis nous pouvons suivre les performances."],
       ["Puis-je demander des changements ?", "Oui. Les ajustements inclus et leur fréquence sont définis clairement dans votre offre avant le démarrage."]
     ],
-    bottomTitle: "Prêt à rendre votre entreprise plus visible ?",
-    bottomSub: "Décrivez-nous votre activité. On vous répond par écrit avec les prochaines étapes.",
+    bottomTitle: "Vous avez assez à gérer. Laissez-nous vous simplifier le web.",
+    bottomSub: "Expliquez-nous ce dont votre entreprise a besoin. Nous vous répondrons clairement, sans pression et sans jargon.",
     bottomCta: "Commencer mon projet",
     footer: "Créé pour les petites entreprises du Grand Montréal."
   },
   en: {
-    nav: ["How it works", "What’s included", "Pricing"],
+    nav: ["How it works", "Ongoing support", "Pricing"],
     eyebrow: "FOR SERVICE BUSINESSES IN GREATER MONTREAL",
-    headline: "Your work deserves a website that does it justice.",
-    sub: "A professional, clear, bilingual website built around your business — without the technical headaches.",
-    cta: "Tell us about your business",
-    secondary: "See how it works",
-    proof: ["Designed for mobile", "English and French", "Human support"],
+    headline: "The web should make business easier. Not give you more to worry about.",
+    sub: "A professional website and dependable support for your business. Tell us what’s getting in the way. We’ll help find the right solution.",
+    cta: "Talk about my project",
+    secondary: "Discover our approach",
+    proof: ["Support from a real person", "Clear, upfront pricing", "You stay in control"],
     sectionLabel: "SIMPLE FROM START TO FINISH",
-    sectionTitle: "You know your trade. We take care of the web.",
+    sectionTitle: "Tell us what you need. We’ll take it from there.",
     steps: [
-      ["01", "Tell us what you do", "A few details about your services, service area and what customers need to know."],
-      ["02", "We prepare your website", "A first version tailored to your business, ready for you to review and request changes."],
-      ["03", "You approve, we support", "Your website goes live only after your approval. We help you keep it up to date."]
+      ["01", "We start by listening", "Tell us about your business, the issue you’re facing or what you’d like to improve. No technical knowledge needed."],
+      ["02", "We make the solution clear", "You get a proposal shaped around your needs, with clear steps, pricing and inclusions."],
+      ["03", "We deliver and stay available", "You approve before launch. Afterwards, you know who to contact when your website needs to change or something goes wrong."]
     ],
     includedLabel: "THE ESSENTIALS, DONE RIGHT",
-    includedTitle: "Everything you need to build trust online.",
+    includedTitle: "A useful website today. Support as your needs change.",
     features: [
       ["A tailored design", "A clear presentation built around your services and identity."],
       ["Mobile-friendly", "Easy to use on phones, tablets and computers."],
@@ -71,19 +71,19 @@ const copy = {
       ["English / French", "A bilingual experience for more customers across Greater Montreal."]
     ],
     priceLabel: "A CLEAR STARTING OFFER",
-    priceTitle: "A professional website. A simple service.",
+    priceTitle: "Clear support, with no unpleasant surprises.",
     price: "From $99",
     priceUnit: "/ month",
-    priceNote: "Final pricing depends on the pages and features your business needs. We agree on the scope before work begins.",
+    priceNote: "We clarify what you need before quoting. You’ll know what’s included, what isn’t and what may cost extra.",
     priceCta: "Discuss my project",
-    faqTitle: "Frequently asked questions",
+    faqTitle: "You stay in control.",
     faq: [
       ["Will the website fit my business?", "Yes. The content and structure are based on the information you provide. You review and approve the website before it is published."],
       ["Do you guarantee a top Google ranking?", "No one can guarantee rankings. We build sound technical and content foundations, and can help track performance over time."],
       ["Can I request changes?", "Yes. Included updates and their frequency are clearly defined in your offer before we begin."]
     ],
-    bottomTitle: "Ready to make your business easier to find?",
-    bottomSub: "Tell us what you do. We’ll reply in writing with clear next steps.",
+    bottomTitle: "You have enough to manage. Let us make the web easier.",
+    bottomSub: "Tell us what your business needs. We’ll reply clearly, without pressure or jargon.",
     bottomCta: "Start my project",
     footer: "Made for small businesses in Greater Montreal."
   }
