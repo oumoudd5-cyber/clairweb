@@ -93,6 +93,25 @@ export default function Home() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
   const t = copy[lang];
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [business, setBusiness] = useState("");
+  const [need, setNeed] = useState("new");
+  const [website, setWebsite] = useState("");
+  const [problem, setProblem] = useState("");
+  const [contact, setContact] = useState("");
+  const [diagnosis, setDiagnosis] = useState(false);
+
+  const needLabels: Record<string, string> = lang === "fr"
+    ? { new: "Créer un site web", improve: "Améliorer mon site actuel", visibility: "Améliorer ma visibilité en ligne", leads: "Recevoir plus de demandes de soumission", support: "Obtenir du soutien régulier" }
+    : { new: "Build a website", improve: "Improve my current website", visibility: "Improve my online visibility", leads: "Get more quote requests", support: "Get ongoing support" };
+  const recommendation = need === "new"
+    ? (lang === "fr" ? "La première étape est de clarifier vos services, les secteurs desservis et la façon dont les clients peuvent vous joindre. Nous pourrons ensuite définir les pages et les fonctionnalités réellement utiles." : "The first step is to clarify your services, service areas and how customers should contact you. Then we can define the pages and features that are genuinely useful.")
+    : need === "improve"
+    ? (lang === "fr" ? "Il faut d’abord examiner votre site sur téléphone et ordinateur, vérifier les informations essentielles et tester le parcours de contact. Nous pourrons prioriser les améliorations selon leur impact." : "First, your website should be reviewed on mobile and desktop, key information checked, and the contact journey tested. Improvements can then be prioritized by impact.")
+    : need === "visibility"
+    ? (lang === "fr" ? "Il faut vérifier les pages, les titres, les informations locales et la cohérence de votre présence en ligne. Le référencement prend du temps : aucun classement ne peut être garanti." : "Pages, titles, local business information and consistency across your online presence should be reviewed. SEO takes time; rankings cannot be guaranteed.")
+    : need === "leads"
+    ? (lang === "fr" ? "Nous devrions examiner comment un visiteur comprend vos services, trouve vos coordonnées et demande une soumission. Un formulaire simple et des appels à l’action visibles peuvent aider." : "We should review how visitors understand your services, find your contact details and request a quote. A simple form and clear calls to action may help.")
+    : (lang === "fr" ? "Nous pouvons définir un cadre de soutien avec les changements inclus, les délais de réponse et les demandes facturées séparément, afin que vous sachiez toujours à quoi vous attendre." : "We can define a support plan covering included updates, response times and separately billed work, so expectations stay clear.");
 
   return (
     <main>
@@ -104,7 +123,7 @@ export default function Home() {
           </div>
           <div className="nav-actions">
             <button className="lang" onClick={() => setLang(lang === "fr" ? "en" : "fr")} aria-label="Change language">{lang === "fr" ? "EN" : "FR"} ↗</button>
-            <a className="nav-cta" href="mailto:bonjour@clairweb.ca">{t.cta}</a>
+            <a className="nav-cta" href="#diagnostic">{t.cta}</a>
           </div>
         </nav>
       </header>
@@ -114,7 +133,7 @@ export default function Home() {
           <div className="eyebrow"><span className="eyebrow-dot" />{t.eyebrow}</div>
           <h1>{t.headline}</h1>
           <p className="hero-sub">{t.sub}</p>
-          <div className="hero-actions"><a className="button button-dark" href="mailto:bonjour@clairweb.ca">{t.cta} <span>↗</span></a><a className="text-link" href="#process">{t.secondary} <span>↓</span></a></div>
+          <div className="hero-actions"><a className="button button-dark" href="#diagnostic">{t.cta} <span>↗</span></a><a className="text-link" href="#process">{t.secondary} <span>↓</span></a></div>
           <div className="proof">{t.proof.map((item) => <span key={item}><i>✓</i>{item}</span>)}</div>
         </div>
         <div className="hero-art" aria-label="Illustration of a business website preview">
@@ -144,12 +163,49 @@ export default function Home() {
 
       <section className="pricing section" id="pricing"><div className="container pricing-inner">
         <div><div className="eyebrow">{t.priceLabel}</div><h2>{t.priceTitle}</h2><p className="price-note">{t.priceNote}</p></div>
-        <div className="price-card"><div className="price">{t.price}<small>{t.priceUnit}</small></div><p>{lang === "fr" ? "Une solution adaptée à la réalité de votre entreprise." : "A solution shaped around the reality of your business."}</p><a className="button button-dark" href="mailto:bonjour@clairweb.ca">{t.priceCta} <span>↗</span></a><small className="price-foot">{lang === "fr" ? "Devis confirmé avant tout engagement." : "Quote confirmed before any commitment."}</small></div>
+        <div className="price-card"><div className="price">{t.price}<small>{t.priceUnit}</small></div><p>{lang === "fr" ? "Une solution adaptée à la réalité de votre entreprise." : "A solution shaped around the reality of your business."}</p><a className="button button-dark" href="#diagnostic">{t.priceCta} <span>↗</span></a><small className="price-foot">{lang === "fr" ? "Devis confirmé avant tout engagement." : "Quote confirmed before any commitment."}</small></div>
       </div></section>
 
       <section className="faq section"><div className="container faq-layout"><h2>{t.faqTitle}</h2><div className="faq-list">{t.faq.map((f, i) => <div className="faq-item" key={f[0]}><button onClick={() => setOpenFaq(openFaq === i ? null : i)}><span>{f[0]}</span><b>{openFaq === i ? "−" : "+"}</b></button>{openFaq === i && <p>{f[1]}</p>}</div>)}</div></div></section>
 
-      <section className="closing"><div className="container closing-inner"><div><div className="eyebrow">CLAIRWEB · GRAND MONTRÉAL</div><h2>{t.bottomTitle}</h2><p>{t.bottomSub}</p></div><a className="button button-light" href="mailto:bonjour@clairweb.ca">{t.bottomCta} <span>↗</span></a></div></section>
+
+      <section className="diagnostic section" id="diagnostic"><div className="container diagnostic-layout">
+        <div className="diagnostic-intro"><div className="eyebrow">{lang === "fr" ? "COMMENÇONS PAR VOTRE BESOIN" : "START WITH WHAT YOU NEED"}</div>
+          <h2>{lang === "fr" ? "Qu’est-ce qui vous complique la vie en ligne ?" : "What is making online business harder?"}</h2>
+          <p>{lang === "fr" ? "Quelques détails suffisent pour préparer une première orientation. Pas de jargon, pas d’engagement." : "A few details are enough to prepare an initial direction. No jargon, no commitment."}</p>
+          <div className="diagnostic-promise"><span>✓</span>{lang === "fr" ? "Vous expliquez la situation avec vos mots." : "Explain the situation in your own words."}</div>
+          <div className="diagnostic-promise"><span>✓</span>{lang === "fr" ? "On distingue les vérifications utiles des suppositions." : "Useful checks are kept separate from assumptions."}</div>
+          <div className="diagnostic-promise"><span>✓</span>{lang === "fr" ? "Aucun paiement avant une proposition approuvée." : "No payment before you approve a proposal."}</div>
+        </div>
+        <form className="diagnostic-form" onSubmit={(e) => { e.preventDefault(); setDiagnosis(true); }}>
+          <label>{lang === "fr" ? "Quel type d’entreprise avez-vous ?" : "What kind of business do you run?"}
+            <input required value={business} onChange={e => setBusiness(e.target.value)} placeholder={lang === "fr" ? "Ex. : plomberie, nettoyage, rénovation…" : "E.g. plumbing, cleaning, renovation…"} />
+          </label>
+          <label>{lang === "fr" ? "De quoi avez-vous besoin ?" : "What do you need help with?"}
+            <select value={need} onChange={e => {setNeed(e.target.value);setDiagnosis(false);}}>
+              <option value="new">{needLabels.new}</option><option value="improve">{needLabels.improve}</option><option value="visibility">{needLabels.visibility}</option><option value="leads">{needLabels.leads}</option><option value="support">{needLabels.support}</option>
+            </select>
+          </label>
+          <label>{lang === "fr" ? "Votre site actuel (facultatif)" : "Your current website (optional)"}
+            <input type="url" value={website} onChange={e => setWebsite(e.target.value)} placeholder="https://…" />
+          </label>
+          <label>{lang === "fr" ? "Qu’est-ce qui ne fonctionne pas ou que souhaitez-vous améliorer ?" : "What is not working, or what would you like to improve?"}
+            <textarea required rows={4} value={problem} onChange={e => setProblem(e.target.value)} placeholder={lang === "fr" ? "Décrivez la situation simplement…" : "Describe the situation in your own words…"} />
+          </label>
+          <label>{lang === "fr" ? "Votre courriel" : "Your email"}
+            <input required type="email" value={contact} onChange={e => setContact(e.target.value)} placeholder="vous@entreprise.ca" />
+          </label>
+          <button className="button button-dark diagnostic-submit" type="submit">{lang === "fr" ? "Voir ma première orientation" : "See my initial direction"} <span>↗</span></button>
+          <p className="form-privacy">{lang === "fr" ? "Vos renseignements ne sont pas transmis ni enregistrés par cette démonstration. N’inscrivez aucune information confidentielle." : "This demo does not transmit or store your information. Do not enter confidential details."}</p>
+          {diagnosis && <div className="diagnosis-result" role="status">
+            <div className="eyebrow">{lang === "fr" ? "VOTRE PREMIÈRE ORIENTATION" : "YOUR INITIAL DIRECTION"}</div>
+            <h3>{needLabels[need]}</h3><p>{recommendation}</p>
+            <p className="result-note">{lang === "fr" ? "Cette orientation est préliminaire : aucun audit technique n’a encore été effectué." : "This is an initial direction only; no technical audit has been performed yet."}</p>
+            <button type="button" className="copy-summary" onClick={() => navigator.clipboard?.writeText((lang === "fr" ? "Demande ClairWeb\\nEntreprise : " : "ClairWeb inquiry\\nBusiness: ") + business + "\\n" + needLabels[need] + "\\nSite : " + (website || "Non fourni") + "\\nBesoin : " + problem + "\\nCourriel : " + contact + "\\n\\n" + recommendation)}>{lang === "fr" ? "Copier le résumé de ma demande" : "Copy my request summary"} ↗</button>
+          </div>}
+        </form>
+      </div></section>
+\n      <section className="closing"><div className="container closing-inner"><div><div className="eyebrow">CLAIRWEB · GRAND MONTRÉAL</div><h2>{t.bottomTitle}</h2><p>{t.bottomSub}</p></div><a className="button button-light" href="#diagnostic">{t.bottomCta} <span>↗</span></a></div></section>
       <footer className="footer container"><a className="brand" href="#"><span className="brand-mark">c.</span><span>clair<span className="brand-light">web</span></span></a><p>{t.footer}</p><span>© {new Date().getFullYear()} ClairWeb</span></footer>
     </main>
   );
